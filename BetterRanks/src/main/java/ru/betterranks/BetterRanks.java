@@ -4,7 +4,7 @@ import org.bukkit.*;
 import org.bukkit.command.*;
 import org.bukkit.entity.*;
 import org.bukkit.event.*;
-import org.bukkit.event.entity.ProjectileHitEvent;
+import org.bukkit.event.entity.ProjectileHitEvent;\nimport org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.*;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -15,7 +15,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.*;
 
 public final class BetterRanks extends JavaPlugin implements Listener, CommandExecutor {
-    private final Map<UUID, Long> balances = new HashMap<>();
+    private final Map<UUID, Long> balances = new HashMap<>();\n    private final Map<UUID, Integer> launchedBalls = new HashMap<>();
     private NamespacedKey ballKey;
     private static final String[] BALLS = {"Шар Мертвых","Шар Бесконечности","Шар Грома","Шар Теней","Шар Хаоса","Шар Феникса","Шар Ледяного Сердца","Шар Пустоты"};
     private static final long[] PRICES = {3750,6250,5000,4375,8750,10000,7500,12500};
@@ -56,7 +56,7 @@ public final class BetterRanks extends JavaPlugin implements Listener, CommandEx
         Player player = event.getPlayer();
         if (!player.hasPlayedBefore()) {
             player.setPlayerListName(ChatColor.GRAY+"[PLAYER] "+player.getName());
-            msg(player,"Тебе автоматически выдана привилегия PLAYER. Баланс: "+bal(player)+" ₽.");
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(),"lp user "+player.getName()+" parent set PLAYER");\n            msg(player,"Тебе автоматически выдана привилегия PLAYER. Баланс: "+bal(player)+" ₽.");
         }
     }
 
@@ -185,18 +185,18 @@ public final class BetterRanks extends JavaPlugin implements Listener, CommandEx
         } else if (slot == 13) {
             String[] kits = {"PLAYER","VIP","VIP+","IRON","GOLD"};
             String kit = kits[new Random().nextInt(kits.length)];
-            msg(player,"Выпал набор "+kit+". Автовыдача набора пока не подключена.");
+            boolean dispatched = Bukkit.dispatchCommand(Bukkit.getConsoleSender(),"kit "+kit+" "+player.getName());\n            msg(player,dispatched ? "Получен набор "+kit+"!" : "Выпал набор "+kit+". Проверь, что набор настроен в EssentialsX.");
         } else {
             double total = Arrays.stream(RANK_WEIGHTS).sum();
             double roll = new Random().nextDouble()*total;
             int index = 0;
             while (index < RANK_WEIGHTS.length-1 && roll >= RANK_WEIGHTS[index]) roll -= RANK_WEIGHTS[index++];
-            msg(player,"Выпала привилегия "+RANKS[index]+". Автовыдача через LuckPerms пока не подключена.");
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(),"lp user "+player.getName()+" parent set "+RANKS[index]);\n            msg(player,"Выпала привилегия "+RANKS[index]+"!");
         }
         saveBalances();
     }
 
-    @EventHandler public void hit(ProjectileHitEvent event) {
+    @EventHandler public void launch(ProjectileLaunchEvent event) {\n        if (!(event.getEntity() instanceof Snowball snowball) || !(snowball.getShooter() instanceof Player player)) return;\n        Integer index = readBall(player.getInventory().getItemInMainHand());\n        if (index == null) index = readBall(player.getInventory().getItemInOffHand());\n        if (index != null) launchedBalls.put(snowball.getUniqueId(),index);\n    }\n\n    @EventHandler public void hit(ProjectileHitEvent event) {
         if (!(event.getEntity() instanceof Snowball snowball) || !(snowball.getShooter() instanceof Player player)) return;
         ItemStack main = player.getInventory().getItemInMainHand();
         ItemStack off = player.getInventory().getItemInOffHand();
