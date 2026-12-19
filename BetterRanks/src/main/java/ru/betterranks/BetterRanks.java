@@ -233,13 +233,13 @@ public final class BetterRanks extends JavaPlugin implements Listener, CommandEx
                     if (entity instanceof LivingEntity living && !entity.equals(player)) living.damage(5,player);
             }
             case 3 -> {
-                world.spawnParticle(Particle.SMOKE,location,60,1,1,1,.05);
+                world.spawnParticle(Particle.SMOKE_NORMAL,location,60,1,1,1,.05);
                 for (Entity entity : world.getNearbyEntities(location,4,3,4))
                     if (entity instanceof LivingEntity living && !entity.equals(player))
                         living.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS,100,0));
             }
             case 4 -> {
-                world.spawnParticle(Particle.EXPLOSION,location,1);
+                world.spawnParticle(Particle.EXPLOSION_NORMAL,location,1);
                 for (Entity entity : world.getNearbyEntities(location,3,3,3))
                     if (entity instanceof LivingEntity living && !entity.equals(player)) living.damage(7,player);
             }
