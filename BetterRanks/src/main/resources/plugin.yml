@@ -1,0 +1,27 @@
+name: BetterRanks
+version: 1.0.0
+main: ru.betterranks.BetterRanks
+api-version: '1.20'
+author: BETTER RANKS
+description: Economy, magical balls, shop and cases for BETTER RANKS
+commands:
+  rubles:
+    description: Баланс и управление рублями
+    usage: /rubles [give|take|set] [игрок] [сумма]
+  bal:
+    description: Проверить баланс
+    aliases: [balance]
+  pay:
+    description: Перевести рубли игроку
+  eco:
+    description: Управление экономикой
+  shop:
+    description: Магазин BETTER RANKS
+  brcase:
+    description: Открыть кейсы
+    aliases: [case]
+permissions:
+  betterranks.admin:
+    default: op
+  betterranks.shop:
+    default: true
