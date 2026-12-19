@@ -157,6 +157,7 @@ public final class BetterRanks extends JavaPlugin implements Listener, CommandEx
         String title = ChatColor.stripColor(event.getView().getTitle());
         if (title == null || !title.startsWith("BETTER RANKS")) return;
         event.setCancelled(true);
+        if (event.getClickedInventory() == null || event.getClickedInventory() != event.getView().getTopInventory()) return;
         ItemStack clicked = event.getCurrentItem();
         if (clicked == null || !clicked.hasItemMeta()) return;
 
