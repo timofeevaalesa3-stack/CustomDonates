@@ -210,10 +210,7 @@ public final class BetterRanks extends JavaPlugin implements Listener, CommandEx
 
     @EventHandler public void hit(ProjectileHitEvent event) {
         if (!(event.getEntity() instanceof Snowball snowball) || !(snowball.getShooter() instanceof Player player)) return;
-        ItemStack main = player.getInventory().getItemInMainHand();
-        ItemStack off = player.getInventory().getItemInOffHand();
-        Integer index = readBall(main);
-        if (index == null) index = readBall(off);
+        Integer index = launchedBalls.remove(snowball.getUniqueId());
         if (index == null) return;
 
         Location location = snowball.getLocation();
