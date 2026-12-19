@@ -4,6 +4,7 @@ main: ru.betterranks.BetterRanks
 api-version: '1.20'
 author: BETTER RANKS
 description: Economy, magical balls, shop and cases for BETTER RANKS
+softdepend: [LuckPerms, Essentials]
 commands:
   rubles:
     description: Баланс и управление рублями
@@ -22,6 +23,11 @@ commands:
     aliases: [case]
 permissions:
   betterranks.admin:
+    description: Управление балансами BETTER RANKS
     default: op
   betterranks.shop:
+    description: Использование магазина
+    default: true
+  betterranks.cases:
+    description: Открытие кейсов
     default: true
